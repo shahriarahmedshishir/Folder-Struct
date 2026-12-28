@@ -137,19 +137,19 @@ Apply the specification to your actual filesystem.
 folderstruct sync
 ```
 
-FolderStruct creates missing directories and files and removes filesystem entries that are no longer represented in the specification.
+FolderStruct creates missing directories and files and removes filesystem entries that are no longer represented in the specification. Empty files and folders are removed automatically. If a file or folder contains data, FolderStruct asks for confirmation before deleting it.
 
 **Important:** Synchronization can delete files and directories. Review your specification and back up important data before running this command.
 
 ### Watch mode
 
-Automatically synchronize whenever `folderstruct.fs` is saved.
+Automatically synchronize after edits to `folderstruct.fs` have settled.
 
 ```bash
 folderstruct watch
 ```
 
-This is useful when frequently modifying your project structure.
+This avoids validation errors while you are still typing. It is useful when frequently modifying your project structure.
 
 ---
 

@@ -282,9 +282,15 @@ async function listManagedPaths(rootDir, ignore = DEFAULT_IGNORE) {
   return { dirs, files };
 }
 
+async function hasFileData(filePath) {
+  const stat = await fs.stat(filePath);
+  return stat.size > 0;
+}
+
 async function applyTree(rootDir, content, options = {}) {
   const deleteMissing = options.deleteMissing !== false;
   const ignore = options.ignore || DEFAULT_IGNORE;
+  const confirmDeletion = options.confirmDeletion;
 
   const { valid, errors, items } = validateFs(content);
   if (!valid) {
@@ -321,21 +327,78 @@ async function applyTree(rootDir, content, options = {}) {
 
   if (deleteMissing) {
     const existing = await listManagedPaths(rootDir, ignore);
+    const dataFiles = new Set();
 
     for (const fileRel of existing.files) {
-      if (!desiredFiles.has(fileRel)) {
-        await fs.rm(path.join(rootDir, fileRel), { force: true });
-        deleted.files.push(fileRel);
+      if (await hasFileData(path.join(rootDir, fileRel))) {
+        dataFiles.add(fileRel);
       }
     }
 
-    const dirsByDepthDesc = existing.dirs.sort(
-      (a, b) => b.split('/').length - a.split('/').length
+    const missingDirs = existing.dirs.filter((dirRel) => !desiredDirs.has(dirRel));
+    const topMissingDirs = missingDirs.filter(
+      (dirRel) =>
+        !missingDirs.some(
+          (possibleParent) =>
+            dirRel !== possibleParent && dirRel.startsWith(`${possibleParent}/`)
+        )
     );
-    for (const dirRel of dirsByDepthDesc) {
-      if (!desiredDirs.has(dirRel)) {
+    const deletedDirTrees = [];
+    const blockedDirTrees = [];
+
+    for (const dirRel of topMissingDirs) {
+      const descendantFiles = existing.files.filter(
+        (fileRel) => fileRel.startsWith(`${dirRel}/`)
+      );
+      const dataPaths = descendantFiles.filter((fileRel) => dataFiles.has(fileRel));
+      let deleteDir = dataPaths.length === 0;
+
+      if (!deleteDir && confirmDeletion) {
+        deleteDir = await confirmDeletion({
+          type: 'dir',
+          relPath: dirRel,
+          dataPaths
+        });
+      }
+
+      if (deleteDir) {
         await fs.rm(path.join(rootDir, dirRel), { recursive: true, force: true });
-        deleted.dirs.push(dirRel);
+        deletedDirTrees.push(dirRel);
+        deleted.files.push(...descendantFiles);
+        deleted.dirs.push(
+          ...existing.dirs
+            .filter(
+              (existingDir) =>
+                existingDir === dirRel || existingDir.startsWith(`${dirRel}/`)
+            )
+            .sort((a, b) => b.split('/').length - a.split('/').length)
+        );
+      } else {
+        blockedDirTrees.push(dirRel);
+      }
+    }
+
+    for (const fileRel of existing.files) {
+      if (desiredFiles.has(fileRel)) continue;
+      if (
+        deletedDirTrees.some((dirRel) => fileRel.startsWith(`${dirRel}/`)) ||
+        blockedDirTrees.some((dirRel) => fileRel.startsWith(`${dirRel}/`))
+      ) {
+        continue;
+      }
+
+      let deleteFile = !dataFiles.has(fileRel);
+      if (!deleteFile && confirmDeletion) {
+        deleteFile = await confirmDeletion({
+          type: 'file',
+          relPath: fileRel,
+          dataPaths: [fileRel]
+        });
+      }
+
+      if (deleteFile) {
+        await fs.rm(path.join(rootDir, fileRel), { force: true });
+        deleted.files.push(fileRel);
       }
     }
   }

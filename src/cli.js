@@ -2,7 +2,24 @@
 const fs = require('fs');
 const fsp = require('fs/promises');
 const path = require('path');
+const { createInterface } = require('readline/promises');
 const { FS_FILENAME, scanTree, validateFs, applyTree } = require('./core');
+
+async function confirmDeletion({ type, relPath, dataPaths }) {
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  const kind = type === 'file' ? 'File' : 'Folder';
+  const dataText =
+    type === 'file' ? '' : ` (${dataPaths.length} file${dataPaths.length === 1 ? '' : 's'} with data)`;
+
+  try {
+    const answer = await rl.question(
+      `${kind} "${relPath}" contains data${dataText}. Delete it? (y/N) `
+    );
+    return /^y(?:es)?$/i.test(answer.trim());
+  } finally {
+    rl.close();
+  }
+}
 
 async function main() {
   const [, , cmd, arg] = process.argv;
@@ -35,7 +52,10 @@ async function main() {
 
   if (cmd === 'sync') {
     const content = await fsp.readFile(targetFile, 'utf8');
-    const res = await applyTree(cwd, content, { deleteMissing: true });
+    const res = await applyTree(cwd, content, {
+      deleteMissing: true,
+      confirmDeletion
+    });
     console.log(
       `Synced (+${res.created.files.length} / -${res.deleted.files.length} files, -${res.deleted.dirs.length} dirs).`
     );
@@ -45,15 +65,22 @@ async function main() {
   if (cmd === 'watch') {
     let timer = null;
     let busy = false;
+    let pending = false;
     const watchDir = path.dirname(targetFile);
     const watchName = path.basename(targetFile);
 
     const runSync = async () => {
-      if (busy) return;
+      if (busy) {
+        pending = true;
+        return;
+      }
       busy = true;
       try {
         const content = await fsp.readFile(targetFile, 'utf8');
-        const res = await applyTree(cwd, content, { deleteMissing: true });
+        const res = await applyTree(cwd, content, {
+          deleteMissing: true,
+          confirmDeletion
+        });
         if (res.created.files.length) console.log(`Created files: ${res.created.files.join(', ')}`);
         if (res.deleted.files.length) console.log(`Deleted files: ${res.deleted.files.join(', ')}`);
         if (res.deleted.dirs.length) console.log(`Deleted dirs: ${res.deleted.dirs.join(', ')}`);
@@ -61,16 +88,24 @@ async function main() {
         console.error(err.message);
       } finally {
         busy = false;
+        if (pending) {
+          pending = false;
+          clearTimeout(timer);
+          timer = setTimeout(runSync, 1000);
+        }
       }
     };
 
-    console.log(`Watching ${watchName} (2-space syntax + create/delete on save)...`);
+    console.log(
+      `Watching ${watchName} (waits for edits to settle before create/delete sync)...`
+    );
     await runSync();
 
     fs.watch(watchDir, (_, filename) => {
-      if (filename && filename !== watchName) return;
+      const changedName = filename ? filename.toString() : '';
+      if (changedName && changedName !== watchName) return;
       clearTimeout(timer);
-      timer = setTimeout(runSync, 150);
+      timer = setTimeout(runSync, 1000);
     });
     return;
   }
