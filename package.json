@@ -6,7 +6,7 @@
   "type": "commonjs",
   "main": "src/core.js",
   "bin": {
-    "folderstruct": "./src/cli.js"
+    "folderstruct": "src/cli.js"
   },
   "files": [
     "src/"
