@@ -1,0 +1,17 @@
+{
+  "name": "folderstruct",
+  "version": "0.1.0",
+  "description": "Two-way folder structure sync CLI and VS Code extension backed by folderstruct.fs",
+  "private": false,
+  "type": "commonjs",
+  "main": "src/core.js",
+  "bin": {
+    "folderstruct": "./src/cli.js"
+  },
+  "files": [
+    "src/"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

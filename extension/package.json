@@ -1,0 +1,95 @@
+{
+  "name": "folder-struct",
+  "publisher": "shishir",
+  "displayName": "Folder Struct",
+  "description": "Read, edit, and sync project folders and files from folderstruct.fs",
+  "version": "0.1.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "folderStruct.generateFs",
+        "title": "Folder Struct: Generate folderstruct.fs"
+      },
+      {
+        "command": "folderStruct.syncFs",
+        "title": "Folder Struct: Sync folderstruct.fs to Disk",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "folderStruct.addFolder",
+        "title": "Folder Struct: Add Folder",
+        "icon": "$(folder-add)"
+      },
+      {
+        "command": "folderStruct.addFile",
+        "title": "Folder Struct: Add File",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "folderStruct.deleteNode",
+        "title": "Folder Struct: Delete",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "folderStruct.addFolder",
+          "when": "view == folderStructTree",
+          "group": "navigation@1"
+        },
+        {
+          "command": "folderStruct.addFile",
+          "when": "view == folderStructTree",
+          "group": "navigation@2"
+        },
+        {
+          "command": "folderStruct.syncFs",
+          "when": "view == folderStructTree",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "folderStruct.addFolder",
+          "when": "view == folderStructTree && viewItem == fsDir",
+          "group": "inline@1"
+        },
+        {
+          "command": "folderStruct.addFile",
+          "when": "view == folderStructTree && viewItem == fsDir",
+          "group": "inline@2"
+        },
+        {
+          "command": "folderStruct.deleteNode",
+          "when": "view == folderStructTree && viewItem =~ /^fs(Dir|File)$/",
+          "group": "inline@3"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "folder-struct",
+          "title": "Folder Struct",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "folder-struct": [
+        {
+          "id": "folderStructTree",
+          "name": "Structure"
+        }
+      ]
+    }
+  }
+}
