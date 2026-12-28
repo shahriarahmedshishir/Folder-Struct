@@ -1,6 +1,6 @@
 {
   "name": "folderstruct",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A CLI tool for two-way folder structure synchronization using folderstruct.fs",
   "private": false,
   "type": "commonjs",
