@@ -1,10 +1,9 @@
 # FolderStruct
 
-**A CLI tool and VS Code extension for two-way synchronization between a plain-text `folderstruct.fs` specification and your project's live filesystem.**
+**A CLI tool for two-way synchronization between a plain-text `folderstruct.fs` specification and your project's live filesystem.**
 
 [![GitHub](https://img.shields.io/badge/GitHub-FolderStruct-black?logo=github)](https://github.com/shahriarahmedshishir/Folder-Struct)
 [![npm version](https://img.shields.io/npm/v/folderstruct)](https://www.npmjs.com/package/folderstruct)
-[![VS Code Extension](https://img.shields.io/badge/VS%20Code-Extension-blue?logo=visualstudiocode)](https://marketplace.visualstudio.com/items?itemName=shishir.folder-struct)
 
 FolderStruct makes managing project structures simple. Define your folders and files in a single text file, and let FolderStruct synchronize that specification with your actual filesystem.
 
@@ -15,9 +14,6 @@ Whether you're starting a new project, documenting an existing codebase, or reor
 - **Two-way synchronization:** Generate `folderstruct.fs` from an existing directory or use the specification to create and remove filesystem entries.
 - **Strict indentation validation:** Enforces exactly 2 spaces per nesting level.
 - **Automatic ignores:** Excludes `node_modules`, `.git`, `.DS_Store`, and common build artifacts during scans.
-- **Live VS Code diagnostics:** Detects invalid indentation and syntax directly in the editor.
-- **Interactive VS Code sidebar:** Browse the project tree, including folders and files not listed in `folderstruct.fs`.
-- **Sidebar management:** Create folders, create files, delete items, and trigger synchronization directly from the Activity Bar.
 - **Simple plain-text format:** No JSON, YAML, or complicated configuration required.
 
 ---
@@ -205,70 +201,7 @@ folderstruct sync
 
 ---
 
-# Part 3: VS Code Extension
-
-FolderStruct also provides a VS Code extension for managing project structures visually.
-
-## 1. Installation
-
-### Option A: Install from VS Code Marketplace
-
-1. Open Visual Studio Code.
-2. Navigate to the Extensions panel (`Ctrl + Shift + X` / `Cmd + Shift + X`).
-3. Search for **FolderStruct**.
-4. Find FolderStruct by `shishir`.
-5. Click **Install**.
-
-[Install FolderStruct from VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=shishir.folder-struct)
-
-### Option B: Download VSIX
-
-You can also download and install the extension manually.
-
-<badge>Version 0.1.1</badge>
-
-[⬇️ Download FolderStruct v0.1.1 (.vsix)](https://github.com/shahriarahmedshishir/Folder-Struct/raw/refs/heads/main/folderstruct-0.1.1.vsix)
-
-### Install Manually
-
-1. Download the `.vsix` file using the link above.
-2. Open Visual Studio Code.
-3. Open the Extensions panel.
-4. Click the three-dot menu (`...`).
-5. Select **Install from VSIX...**.
-6. Select the downloaded `folderstruct-0.1.1.vsix` file.
-
-### Install Using Terminal
-
-Alternatively, install the extension using the VS Code CLI:
-
-```bash
-code --install-extension folderstruct-0.1.1.vsix
-```
-
-Make sure you run the command from the directory containing the downloaded file.
-
-## 2. Using the Extension
-
-Once installed, open your project in VS Code.
-
-FolderStruct provides an Activity Bar sidebar where you can browse and manage your project structure.
-
-### Available Features
-
-- **Project Tree:** Browse your complete project directory.
-- **Create Folder:** Add new directories.
-- **Create File:** Create files inside selected directories.
-- **Delete Items:** Remove folders and files.
-- **Sync:** Synchronize the filesystem with `folderstruct.fs`.
-- **Diagnostics:** Identify invalid syntax and indentation directly inside the editor.
-- **Live Updates:** Work with your project structure without constantly switching to the terminal.
-
-The sidebar also displays filesystem items that are not currently listed in `folderstruct.fs`.
-
----
-
-# Part 4: Recommended Workflow
+# Part 3: Recommended Workflow
 
 Here is a typical workflow for using FolderStruct in an existing project.
 
@@ -308,7 +241,7 @@ folderstruct watch
 
 ---
 
-# Part 5: Ignored Files and Directories
+# Part 4: Ignored Files and Directories
 
 FolderStruct automatically excludes common unnecessary directories and files during filesystem scans.
 
@@ -327,7 +260,7 @@ The exact ignore list depends on the implementation's configured patterns.
 
 ---
 
-# Part 6: Troubleshooting
+# Part 5: Troubleshooting
 
 ### Command not found
 
@@ -392,7 +325,6 @@ For bugs or feature requests, open an issue on GitHub.
 - GitHub: [@shahriarahmedshishir](https://github.com/shahriarahmedshishir)
 - Repository: [FolderStruct](https://github.com/shahriarahmedshishir/Folder-Struct)
 - NPM: [folderstruct](https://www.npmjs.com/package/folderstruct)
-- VS Code Marketplace: [FolderStruct](https://marketplace.visualstudio.com/items?itemName=shishir.folder-struct)
 
 ---
 

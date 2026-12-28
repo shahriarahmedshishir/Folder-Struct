@@ -1,7 +1,7 @@
 {
   "name": "folderstruct",
   "version": "0.1.1",
-  "description": "Two-way folder structure sync CLI and VS Code extension backed by folderstruct.fs",
+  "description": "A CLI tool for two-way folder structure synchronization using folderstruct.fs",
   "private": false,
   "type": "commonjs",
   "main": "src/core.js",
