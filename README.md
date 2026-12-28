@@ -2,29 +2,31 @@
 
 **A CLI tool and VS Code extension for two-way synchronization between a plain-text `folderstruct.fs` specification and your project's live filesystem.**
 
-[![GitHub Repository](https://img.shields.io/badge/GitHub-FolderStruct-black?logo=github)](https://github.com/shahriarahmedshishir/Folder-Struct)
+[![GitHub](https://img.shields.io/badge/GitHub-FolderStruct-black?logo=github)](https://github.com/shahriarahmedshishir/Folder-Struct)
+[![npm version](https://img.shields.io/npm/v/folderstruct)](https://www.npmjs.com/package/folderstruct)
+[![VS Code Extension](https://img.shields.io/badge/VS%20Code-Extension-blue?logo=visualstudiocode)](https://marketplace.visualstudio.com/items?itemName=shishir.folder-struct)
 
 FolderStruct makes managing project structures simple. Define your folders and files in a single text file, and let FolderStruct synchronize that specification with your actual filesystem.
 
-Whether you're starting a new project, documenting an existing codebase, or reorganizing your project structure, FolderStruct gives you a simple and readable way to manage it.
+Whether you're starting a new project, documenting an existing codebase, or reorganizing your project structure, FolderStruct provides a simple and readable way to manage it.
 
 ## Features
 
-- **Two-way synchronization:** Generate `folderstruct.fs` from an existing directory or create, remove, rename, and reorganize filesystem entries through the specification.
+- **Two-way synchronization:** Generate `folderstruct.fs` from an existing directory or use the specification to create and remove filesystem entries.
 - **Strict indentation validation:** Enforces exactly 2 spaces per nesting level.
-- **Automatic ignores:** Excludes `node_modules`, `.git`, `.DS_Store`, and common build artifacts during directory scans.
+- **Automatic ignores:** Excludes `node_modules`, `.git`, `.DS_Store`, and common build artifacts during scans.
 - **Live VS Code diagnostics:** Detects invalid indentation and syntax directly in the editor.
-- **Interactive VS Code sidebar:** Browse your project structure, including folders and files not listed in `folderstruct.fs`.
+- **Interactive VS Code sidebar:** Browse the project tree, including folders and files not listed in `folderstruct.fs`.
 - **Sidebar management:** Create folders, create files, delete items, and trigger synchronization directly from the Activity Bar.
 - **Simple plain-text format:** No JSON, YAML, or complicated configuration required.
 
 ---
 
-## Part 1: Understanding `folderstruct.fs`
+# Part 1: Understanding `folderstruct.fs`
 
 FolderStruct uses a file named `folderstruct.fs` to describe your project's directory structure.
 
-### Syntax Rules
+## Syntax Rules
 
 1. **Indentation:** Exactly 2 spaces per nesting level (`0`, `2`, `4`, `6`, etc.).
 2. **Folders:** Must end with `/`.
@@ -32,7 +34,7 @@ FolderStruct uses a file named `folderstruct.fs` to describe your project's dire
 4. **Tabs:** Not allowed.
 5. **Nesting:** Every nested item must belong to a valid parent folder.
 
-### Example
+## Example
 
 ```text
 src/
@@ -75,13 +77,29 @@ FolderStruct includes a command-line interface for managing project structures d
 
 ## 1. Installation
 
-### Option A: Install from GitHub
+### Option A: Install from NPM (Recommended)
+
+Install FolderStruct globally using npm:
+
+```bash
+npm install -g folderstruct
+```
+
+After installation, verify that the CLI is available:
+
+```bash
+folderstruct --help
+```
+
+### Option B: Install directly from GitHub
 
 ```bash
 npm install -g github:shahriarahmedshishir/Folder-Struct
 ```
 
-### Option B: Clone the repository
+### Option C: Install from source
+
+Clone the repository and install its dependencies:
 
 ```bash
 git clone https://github.com/shahriarahmedshishir/Folder-Struct.git
@@ -92,14 +110,6 @@ npm install
 
 npm install -g .
 ```
-
-After installation, verify that the CLI is available:
-
-```bash
-folderstruct --help
-```
-
-> **Note:** GitHub installation requires the repository's root `package.json` to define the CLI binary correctly.
 
 ## 2. CLI Commands
 
@@ -133,7 +143,7 @@ folderstruct sync
 
 FolderStruct creates missing directories and files and removes filesystem entries that are no longer represented in the specification.
 
-**Important:** Since synchronization can delete files and directories, review your specification and back up important data before running this command.
+**Important:** Synchronization can delete files and directories. Review your specification and back up important data before running this command.
 
 ### Watch mode
 
@@ -201,16 +211,42 @@ FolderStruct also provides a VS Code extension for managing project structures v
 
 ## 1. Installation
 
-Open VS Code and:
+### Option A: Install from VS Code Marketplace
 
-1. Navigate to the Extensions panel (`Ctrl + Shift + X` / `Cmd + Shift + X`).
-2. Search for `FolderStruct`.
-3. Find **FolderStruct** by `shishir`.
-4. Click Install.
+1. Open Visual Studio Code.
+2. Navigate to the Extensions panel (`Ctrl + Shift + X` / `Cmd + Shift + X`).
+3. Search for **FolderStruct**.
+4. Find FolderStruct by `shishir`.
+5. Click **Install**.
 
-Alternatively, install it from the Visual Studio Marketplace:
+[Install FolderStruct from VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=shishir.folder-struct)
 
-[FolderStruct – VS Code Extension](https://marketplace.visualstudio.com/items?itemName=shishir.folder-struct)
+### Option B: Download VSIX
+
+You can also download and install the extension manually.
+
+<badge>Version 0.1.1</badge>
+
+[⬇️ Download FolderStruct v0.1.1 (.vsix)](https://github.com/shahriarahmedshishir/Folder-Struct/raw/refs/heads/main/folderstruct-0.1.1.vsix)
+
+### Install Manually
+
+1. Download the `.vsix` file using the link above.
+2. Open Visual Studio Code.
+3. Open the Extensions panel.
+4. Click the three-dot menu (`...`).
+5. Select **Install from VSIX...**.
+6. Select the downloaded `folderstruct-0.1.1.vsix` file.
+
+### Install Using Terminal
+
+Alternatively, install the extension using the VS Code CLI:
+
+```bash
+code --install-extension folderstruct-0.1.1.vsix
+```
+
+Make sure you run the command from the directory containing the downloaded file.
 
 ## 2. Using the Extension
 
@@ -264,7 +300,7 @@ folderstruct check
 folderstruct sync
 ```
 
-### Step 6: Automatically synchronize (optional)
+### Step 6: Automatically synchronize (Optional)
 
 ```bash
 folderstruct watch
@@ -304,10 +340,8 @@ npm list -g --depth=0
 You can also reinstall the package:
 
 ```bash
-npm install -g .
+npm install -g folderstruct
 ```
-
-Run this command from the repository root.
 
 ### Invalid indentation
 
@@ -333,33 +367,6 @@ Review `folderstruct.fs` before synchronization. Entries missing from the specif
 
 Always keep backups of important project data.
 
-## Download VS Code Extension
-
-You can download and install the FolderStruct VS Code extension manually.
-
-### Download
-
-[⬇️ Download FolderStruct v0.1.1 (.vsix)](https://github.com/shahriarahmedshishir/Folder-Struct/raw/refs/heads/main/folderstruct-0.1.1.vsix)
-
-### Install from VSIX
-
-1. Download the `.vsix` file using the link above.
-2. Open Visual Studio Code.
-3. Open the Extensions panel (`Ctrl + Shift + X` / `Cmd + Shift + X`).
-4. Click the three-dot menu (`...`) in the Extensions panel.
-5. Select **Install from VSIX...**.
-6. Choose the downloaded `folderstruct-0.1.1.vsix` file.
-
-### Install Using Terminal
-
-You can also install it directly using the VS Code CLI:
-
-```bash
-code --install-extension folderstruct-0.1.1.vsix
-```
-
-**Note:** Make sure you run the command from the directory containing the downloaded `.vsix` file.
-
 ---
 
 # Contributing
@@ -384,6 +391,8 @@ For bugs or feature requests, open an issue on GitHub.
 
 - GitHub: [@shahriarahmedshishir](https://github.com/shahriarahmedshishir)
 - Repository: [FolderStruct](https://github.com/shahriarahmedshishir/Folder-Struct)
+- NPM: [folderstruct](https://www.npmjs.com/package/folderstruct)
+- VS Code Marketplace: [FolderStruct](https://marketplace.visualstudio.com/items?itemName=shishir.folder-struct)
 
 ---
 
